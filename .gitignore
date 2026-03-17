@@ -1,0 +1,11 @@
+*
+!.gitignore
+!locales/
+!LICENSE
+!package.json
+!README.md
+!smime.d.ts
+!smime.js
+!smime_bg.js
+!smime_bg.wasm
+!smime_bg.wasm.d.ts
