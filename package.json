@@ -1,0 +1,23 @@
+{
+  "name": "@zone-eu/smime",
+  "type": "module",
+  "description": "",
+  "version": "0.1.12",
+  "license": "AGPL-3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zone-eu/smime"
+  },
+  "files": [
+    "smime_bg.wasm",
+    "smime.js",
+    "smime_bg.js",
+    "smime.d.ts"
+  ],
+  "main": "smime.js",
+  "types": "smime.d.ts",
+  "sideEffects": [
+    "./smime.js",
+    "./snippets/*"
+  ]
+}
