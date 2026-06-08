@@ -3,7 +3,7 @@
 
 export interface SmimeError {
     id: string;
-    args: Record<string, string>;
+    args: Map<string, string>;
 }
 
 
@@ -76,6 +76,42 @@ export interface ValidationDetails {
 }
 
 /**
+ * Information about a single CMS RecipientInfo
+ */
+export interface RecipientInfoSummary {
+    /**
+     * Issuer distinguished name
+     */
+    issuer: string;
+    /**
+     * Serial number (hex)
+     */
+    serial_number: string;
+    /**
+     * Key encryption algorithm, RFC name (e.g. \"RSAES-PKCS1-v1_5\", \"RSAES-OAEP\")
+     */
+    key_encryption_algorithm: string;
+}
+
+/**
+ * Information about the encryption layer of the message
+ */
+export interface EncryptionInfo {
+    /**
+     * Content encryption cipher without key size (e.g. \"AES-CBC\", \"3DES-CBC\", \"RC2-CBC\")
+     */
+    cipher: string;
+    /**
+     * Key size (e.g. \"128-bit\", \"192-bit\", \"256-bit\")
+     */
+    key_size: string;
+    /**
+     * All recipients listed in the EnvelopedData
+     */
+    recipients: RecipientInfoSummary[];
+}
+
+/**
  * Result of one specific signer/signature
  * There may be more than one signature
  */
@@ -131,6 +167,10 @@ export interface SmimeValidationResult {
      * Date of the message
      */
     date?: string;
+    /**
+     * Encryption layer information (populated when EnvelopedData is encountered)
+     */
+    encryption_info?: EncryptionInfo;
 }
 
 
