@@ -26,6 +26,7 @@ err-signer-cert-not-found = Signing certificate not found for signer {$id}
 err-other-name-parse = Failed to parse SmtpUTF8Mailbox otherName: {$err}: {$hex_data}
 err-missing-content-type-attr = Missing content-type signed attribute for signer: {$idx}
 err-content-type-mismatch = Content-type signed attribute does not match encapContentInfo eContentType for signer: {$idx}
+err-malformed-content-type-attr = Content-Type signed attribute must contain exactly one OID value for signer: {$idx}
 err-unexpected-econtent-type = SignedData encapContentInfo eContentType is not id-data
 err-decryption-failed = Content decryption failed: {$err}
 err-unsupported-key-encryption-alg = Unsupported key encryption algorithm: {$alg}
