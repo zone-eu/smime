@@ -157,7 +157,7 @@ export function __wbg___wbindgen_string_get_72bdf95d3ae505b1(arg0, arg1) {
 export function __wbg___wbindgen_throw_1506f2235d1bdba0(arg0, arg1) {
     throw new Error(getStringFromWasm0(arg0, arg1));
 }
-export function __wbg_debug_631ab79a86cbf3c5(arg0, arg1) {
+export function __wbg_debug_fd0b8bad8224767c(arg0, arg1) {
     console.debug(getStringFromWasm0(arg0, arg1));
 }
 export function __wbg_error_a6fa202b58aa1cd3(arg0, arg1) {
