@@ -40,6 +40,28 @@ export const TrustStore = Object.freeze({
 });
 
 /**
+ * Decrypt an encrypted S/MIME message with the given PKCS#8 private key PEM and
+ * recipient certificate PEM, then verify any enclosed signature.
+ * Throws on unparseable PEM input; decryption and verification failures are
+ * reported in the result's `failures`.
+ * @param {string} eml_text
+ * @param {string} private_key_pem
+ * @param {string} recipient_cert_pem
+ * @returns {SmimeValidationResult}
+ */
+export function decrypt_and_verify_smime_from_eml(eml_text, private_key_pem, recipient_cert_pem) {
+    const ptr0 = passStringToWasm0(private_key_pem, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ptr1 = passStringToWasm0(recipient_cert_pem, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len1 = WASM_VECTOR_LEN;
+    const ret = wasm.decrypt_and_verify_smime_from_eml(eml_text, ptr0, len0, ptr1, len1);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
  * Extract the first subscriber (non-CA) certificate from a PKCS#12 (.p12/.pfx) bundle as PEM.
  * Throws an `Error` whose `id` property is one of `err-pkcs12-password-required`,
  * `err-pkcs12-wrong-password`, `err-pkcs12-no-certificate` or `err-pkcs12-parse`.
@@ -56,6 +78,37 @@ export function extract_certificate_from_p12(p12, password) {
         var ptr1 = isLikeNone(password) ? 0 : passStringToWasm0(password, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         var len1 = WASM_VECTOR_LEN;
         const ret = wasm.extract_certificate_from_p12(ptr0, len0, ptr1, len1);
+        var ptr3 = ret[0];
+        var len3 = ret[1];
+        if (ret[3]) {
+            ptr3 = 0; len3 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred4_0 = ptr3;
+        deferred4_1 = len3;
+        return getStringFromWasm0(ptr3, len3);
+    } finally {
+        wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
+    }
+}
+
+/**
+ * Extract the private key from a PKCS#12 (.p12/.pfx) bundle as PKCS#8 PEM.
+ * Throws an `Error` whose `id` property is one of `err-pkcs12-password-required`,
+ * `err-pkcs12-wrong-password`, `err-pkcs12-no-private-key` or `err-pkcs12-parse`.
+ * @param {Uint8Array} p12
+ * @param {string | null} [password]
+ * @returns {string}
+ */
+export function extract_private_key_from_p12(p12, password) {
+    let deferred4_0;
+    let deferred4_1;
+    try {
+        const ptr0 = passArray8ToWasm0(p12, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        var ptr1 = isLikeNone(password) ? 0 : passStringToWasm0(password, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        var len1 = WASM_VECTOR_LEN;
+        const ret = wasm.extract_private_key_from_p12(ptr0, len0, ptr1, len1);
         var ptr3 = ret[0];
         var len3 = ret[1];
         if (ret[3]) {

@@ -1,7 +1,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export const memory: WebAssembly.Memory;
+export const decrypt_and_verify_smime_from_eml: (a: any, b: number, c: number, d: number, e: number) => [number, number, number];
 export const extract_certificate_from_p12: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+export const extract_private_key_from_p12: (a: number, b: number, c: number, d: number) => [number, number, number, number];
 export const verify_smime_from_eml: (a: any) => any;
 export const __wbindgen_malloc: (a: number, b: number) => number;
 export const __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;

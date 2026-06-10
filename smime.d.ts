@@ -220,10 +220,25 @@ export enum TrustStore {
 }
 
 /**
+ * Decrypt an encrypted S/MIME message with the given PKCS#8 private key PEM and
+ * recipient certificate PEM, then verify any enclosed signature.
+ * Throws on unparseable PEM input; decryption and verification failures are
+ * reported in the result's `failures`.
+ */
+export function decrypt_and_verify_smime_from_eml(eml_text: string, private_key_pem: string, recipient_cert_pem: string): SmimeValidationResult;
+
+/**
  * Extract the first subscriber (non-CA) certificate from a PKCS#12 (.p12/.pfx) bundle as PEM.
  * Throws an `Error` whose `id` property is one of `err-pkcs12-password-required`,
  * `err-pkcs12-wrong-password`, `err-pkcs12-no-certificate` or `err-pkcs12-parse`.
  */
 export function extract_certificate_from_p12(p12: Uint8Array, password?: string | null): string;
+
+/**
+ * Extract the private key from a PKCS#12 (.p12/.pfx) bundle as PKCS#8 PEM.
+ * Throws an `Error` whose `id` property is one of `err-pkcs12-password-required`,
+ * `err-pkcs12-wrong-password`, `err-pkcs12-no-private-key` or `err-pkcs12-parse`.
+ */
+export function extract_private_key_from_p12(p12: Uint8Array, password?: string | null): string;
 
 export function verify_smime_from_eml(eml_text: string): SmimeValidationResult;
