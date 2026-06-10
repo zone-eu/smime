@@ -58,9 +58,12 @@ export interface ValidationDetails {
      */
     certificate: string;
     /**
-     * If the certificate has been revoked (currently not implemented)
+     * Status asserted by a verified stapled OCSP response (see [`crate::ocsp`]),
+     * pinned to the trust-anchored issuer;
+     * A verified `revoked` staple clears `certificate_trusted_valid`.
+     * `None` when there is no staple for the signer
      */
-    revocation_status?: string;
+    revocation_status?: StapledStatus;
     /**
      * If all the SCTs are valid (trust unknown)
      */
@@ -88,7 +91,7 @@ export interface RecipientInfoSummary {
      */
     serial_number: string;
     /**
-     * Key encryption algorithm, RFC name (e.g. \"RSAES-PKCS1-v1_5\", \"RSAES-OAEP\")
+     * Key encryption algorithm, RFC name (e.g. `RSAES-PKCS1-v1_5`, `RSAES-OAEP`)
      */
     key_encryption_algorithm: string;
 }
@@ -98,11 +101,11 @@ export interface RecipientInfoSummary {
  */
 export interface EncryptionInfo {
     /**
-     * Content encryption cipher without key size (e.g. \"AES-CBC\", \"3DES-CBC\", \"RC2-CBC\")
+     * Content encryption cipher without key size (e.g. `AES-CBC`, `3DES-CBC`, `RC2-CBC`)
      */
     cipher: string;
     /**
-     * Key size (e.g. \"128-bit\", \"192-bit\", \"256-bit\")
+     * Key size (e.g. `128-bit`, `192-bit`, `256-bit`)
      */
     key_size: string;
     /**
@@ -134,6 +137,11 @@ export interface SignerValidation {
      */
     signing_time?: string;
 }
+
+/**
+ * The certificate status asserted by a verified stapled OCSP response
+ */
+export type StapledStatus = "good" | "revoked" | "unknown";
 
 /**
  * The complete signature result
@@ -210,5 +218,12 @@ export enum TrustStore {
      */
     Debug = 1,
 }
+
+/**
+ * Extract the first subscriber (non-CA) certificate from a PKCS#12 (.p12/.pfx) bundle as PEM.
+ * Throws an `Error` whose `id` property is one of `err-pkcs12-password-required`,
+ * `err-pkcs12-wrong-password`, `err-pkcs12-no-certificate` or `err-pkcs12-parse`.
+ */
+export function extract_certificate_from_p12(p12: Uint8Array, password?: string | null): string;
 
 export function verify_smime_from_eml(eml_text: string): SmimeValidationResult;
